@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Off Hue — Colour outside the lines</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header><a class="logo" href="#studio">OFF HUE.</a><nav><a href="#studio">Studio</a><a href="#archive">Archive (0)</a></nav></header>
+<main>
+<section id="studio">
+  <div class="intro"><div><h1>Colour outside<br>the lines.</h1><p>An ongoing exploration of unexpected colour relationships.</p></div><span class="mono">Specimen 001</span></div>
+  <div class="toolbar"><h2>Current palette</h2><div><button id="generate" disabled>Generate ↗</button> <button id="save" disabled>Save palette +</button></div></div>
+  <div class="palette">
+    <article class="swatch" style="--swatch:var(--c1)"><div class="sample"></div><div class="details"><code>#D6ED39</code><button disabled aria-label="Lock colour 1">Lock</button><button disabled aria-label="Copy colour 1">Copy</button></div></article>
+    <article class="swatch" style="--swatch:var(--c2)"><div class="sample"></div><div class="details"><code>#592638</code><button disabled aria-label="Lock colour 2">Lock</button><button disabled aria-label="Copy colour 2">Copy</button></div></article>
+    <article class="swatch" style="--swatch:var(--c3)"><div class="sample"></div><div class="details"><code>#F3B5CD</code><button disabled aria-label="Lock colour 3">Lock</button><button disabled aria-label="Copy colour 3">Copy</button></div></article>
+    <article class="swatch" style="--swatch:var(--c4)"><div class="sample"></div><div class="details"><code>#273E8C</code><button disabled aria-label="Lock colour 4">Lock</button><button disabled aria-label="Copy colour 4">Copy</button></div></article>
+    <article class="swatch" style="--swatch:var(--c5)"><div class="sample"></div><div class="details"><code>#D8CFB9</code><button disabled aria-label="Lock colour 5">Lock</button><button disabled aria-label="Copy colour 5">Copy</button></div></article>
+  </div>
+  <div class="workspace">
+    <aside class="controls"><h2>Experiment.</h2>
+      <label for="intensity">Experimental intensity</label><select id="intensity"><option>Subtle</option><option selected>Unexpected</option><option>Extreme</option></select>
+      <label for="preview-type">Composition</label><select id="preview-type"><option>Poster</option><option>Editorial</option><option>Abstract</option></select>
+      <label for="preview-text">Preview text</label><input id="preview-text" value="OFF HUE." maxlength="22">
+      <label for="proportion">Dominant colour proportion</label><input type="range" id="proportion" min="20" max="90" value="60"><output for="proportion" id="ratio">60%</output>
+      <button id="swap" disabled>Swap colours ↔</button>
+      <p class="note">Week 2 prototype: controls are placeholders for future interactions.</p>
+    </aside>
+    <div class="preview-area"><div class="toolbar"><h2>Composition study</h2><span class="mono">01 / Poster</span></div>
+      <div class="poster"><div class="circle"></div><div class="square"></div><div class="poster-text"><strong>OFF<br>HUE.</strong><p>Harmony is optional.</p></div><div class="poster-footer">An ongoing exploration of colour.</div></div>
+      <div class="proportions" aria-label="Illustrative colour proportions"><span></span><span></span><span></span><span></span><span></span></div>
+      <section class="contrast"><h2>Contrast study</h2><div class="contrast-sample">The same colour, a different context.</div><p class="note">Contrast calculation planned for Week 3.</p></section>
+    </div>
+  </div>
+</section>
+<section id="archive"><h2>The colour archive.</h2><p>A personal collection of unexpected relationships.</p><div class="empty">No palettes collected yet.<br><a href="#studio">Return to studio ↗</a></div></section>
+</main><footer>OFF HUE. / Week 2 design skeleton</footer>
+</body>
+</html>
