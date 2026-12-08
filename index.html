@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HUE — Colour outside the lines</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
-<header><a class="logo" href="#studio">HUE.</a><nav><a href="#studio">Studio</a><a href="#archive">Archive (0)</a></nav></header>
+<section class="cover" id="cover" aria-label="Hue introduction">
+<div class="cover-art" aria-hidden="true"><div class="cover-panel"></div><div class="cover-circle"></div><div class="cover-square"></div></div>
+<div class="cover-content"><h1>HUE</h1><p>An exploration of unexpected<br>colour combinations.</p><a class="cover-link" href="#studio">Explore colours ↓</a></div></section>
+<header><a class="logo" href="#studio">HUE</a><nav><a href="#studio">Studio</a><a href="#archive">Archive (0)</a></nav></header>
 <main>
 <section id="studio">
   <div class="intro"><div><h1>Colour outside<br>the lines.</h1><p>An ongoing exploration of unexpected colour relationships.</p></div><span class="mono" id="specimen">Specimen 001</span></div>
@@ -24,19 +27,19 @@
     <aside class="controls"><h2>Experiment.</h2>
       <label for="intensity">Experimental intensity</label><select id="intensity"><option>Subtle</option><option selected>Unexpected</option><option>Extreme</option></select>
       <label for="preview-type">Composition</label><select id="preview-type"><option>Poster</option><option>Editorial</option><option>Abstract</option></select>
-      <label for="preview-text">Preview text</label><input id="preview-text" value="HUE." maxlength="22">
+      <label for="preview-text">Preview text</label><input id="preview-text" value="HUE" maxlength="22">
       <label for="proportion">Dominant colour proportion</label><input type="range" id="proportion" min="20" max="90" value="60"><output for="proportion" id="ratio">60%</output>
-      <button id="swap">Swap colours ↔</button>
+      <button id="swap">Shuffle palette ↔</button>
       <p class="note">Lock colours you like, then generate again.</p>
     </aside>
     <div class="preview-area"><div class="toolbar"><h2>Composition study</h2><span class="mono" id="preview-label">01 / Poster</span></div>
-      <div class="poster" id="composition"><div class="circle"></div><div class="square"></div><div class="poster-text"><strong><br>HUE.</strong><p>Harmony is optional.</p></div><div class="poster-footer">An ongoing exploration of colour.</div></div>
+      <div class="poster" id="composition"><div class="circle"></div><div class="square"></div><div class="poster-text"><strong>HUE</strong><p>Harmony is optional.</p></div><div class="poster-footer">An ongoing exploration of colour.</div></div>
       <div class="proportions" aria-label="Illustrative colour proportions"><span></span><span></span><span></span><span></span><span></span></div>
       <section class="contrast"><h2>Contrast study</h2><div class="contrast-sample">The same colour, a different context.</div><p class="note" id="contrast-result"></p></section>
     </div>
   </div>
 </section>
 <section id="archive"><h2>The colour archive.</h2><p>A personal collection of unexpected relationships.</p><div id="archive-list" class="archive-list"></div><div class="empty">No palettes collected yet.<br><a href="#studio">Return to studio ↗</a></div></section>
-</main><footer>HUE. / Week 3 working prototype</footer>
+</main><footer>HUE / Colour exploration tool</footer>
 </body>
 </html>

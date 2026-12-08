@@ -1,9 +1,9 @@
-//Hue — Week 3. All data stays in this browser.
+// HUE — Week 3. All data stays in this browser.
 const $ = selector => document.querySelector(selector);
 const swatches = [...document.querySelectorAll('.swatch')];
-const key = 'hue-v3';
-const defaults = {colors:['#D6ED39','#592638','#F3B5CD','#273E8C','#D8CFB9'], locks:[false,false,false,false,false], count:1, intensity:'Unexpected', mode:'Poster', text:'HUE.', ratio:60, archive:[]};
-let state = structuredClone(defaults);
+const key = 'off-hue-v3';
+const defaults = {colors:['#D6ED39','#592638','#F3B5CD','#273E8C','#D8CFB9'], locks:[false,false,false,false,false], count:1, intensity:'Unexpected', mode:'Poster', text:'HUE', ratio:60, archive:[]};
+let state = JSON.parse(JSON.stringify(defaults));
 try { const saved = JSON.parse(localStorage.getItem(key)); if(saved) state = {...state,...saved}; } catch(error) { console.warn('Could not load saved data',error); }
 function persist(){ try { localStorage.setItem(key,JSON.stringify(state)); } catch(error){ notify('Browser storage unavailable; changes may not survive refresh.'); console.warn(error); } }
 function notify(message){ $('#status').textContent=message; }
@@ -28,7 +28,7 @@ function render(){
   $('#intensity').value=state.intensity; $('#preview-type').value=state.mode; $('#preview-text').value=state.text; $('#proportion').value=state.ratio;
   $('#ratio').textContent=state.ratio+'%'; document.documentElement.style.setProperty('--ratio',state.ratio+'%');
   $('#composition').dataset.mode=state.mode; $('#preview-label').textContent=String(['Poster','Editorial','Abstract'].indexOf(state.mode)+1).padStart(2,'0')+' / '+state.mode;
-  const title=$('.poster-text strong');title.textContent=state.text; if(state.text==='OFF HUE.'){title.replaceChildren(document.createTextNode('OFF'),document.createElement('br'),document.createTextNode('HUE.'));}
+  const title=$('.poster-text strong');title.textContent=state.text; 
   $('#preview-text').disabled=state.mode==='Abstract';
   const a=luminance(state.colors[0]),b=luminance(state.colors[1]);const ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
   $('#contrast-result').textContent=ratio.toFixed(2)+':1 — '+(ratio>=4.5?'WCAG AA for normal text':ratio>=3?'WCAG AA for large text only':'Below AA for normal and large text');
@@ -53,6 +53,25 @@ function renderArchive(){
 $('#generate').addEventListener('click',generate);
 swatches.forEach((swatch,i)=>{const [lock,copyButton]=swatch.querySelectorAll('button');lock.addEventListener('click',()=>{state.locks[i]=!state.locks[i];render();persist();console.log('Lock',i,state.locks[i]);});copyButton.addEventListener('click',()=>copy(state.colors[i]));});
 [['intensity','intensity','change'],['preview-type','mode','change'],['preview-text','text','input'],['proportion','ratio','input']].forEach(([id,field,event])=>$('#'+id).addEventListener(event,e=>{state[field]=field==='ratio'?Number(e.target.value):e.target.value;render();persist();}));
-$('#swap').addEventListener('click',()=>{[state.colors[0],state.colors[1]]=[state.colors[1],state.colors[0]];[state.locks[0],state.locks[1]]=[state.locks[1],state.locks[0]];render();persist();console.log('Swapped colours');});
+// Randomly rearrange all unlocked colours, with no unlocked position left unchanged.
+$('#swap').addEventListener('click',()=>{
+ const indices=state.colors.map((_,i)=>i).filter(i=>!state.locks[i]);
+ if(indices.length<2){notify('Unlock at least two colours to shuffle.');return;}
+ for(let i=indices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[indices[i],indices[j]]=[indices[j],indices[i]];}
+ const previous=[...state.colors];
+ indices.forEach((index,i)=>{state.colors[index]=previous[indices[(i+1)%indices.length]];});
+ render();persist();notify('Palette shuffled.');console.log('Shuffled palette',state.colors);
+});
 $('#save').addEventListener('click',()=>{const name=prompt('Name your palette:','Specimen '+String(state.count).padStart(3,'0'));if(name===null)return;state.archive.push({name:name.trim()||'Untitled palette',colors:[...state.colors]});render();persist();notify('Palette saved to archive.');console.log('Saved palette',name);});
-render();console.log('Off Hue — Week 3 loaded');
+render();console.log('HUE — Week 3 loaded');
+
+const cover=document.querySelector('.cover');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let fadePending=false;
+function fadeCover(){
+ const progress=Math.max(0,Math.min(1,-cover.getBoundingClientRect().top/Math.max(1,cover.offsetHeight)));
+ cover.style.opacity=reducedMotion.matches?'1':String(1-progress);
+ fadePending=false;
+}
+window.addEventListener('scroll',()=>{if(!fadePending){fadePending=true;requestAnimationFrame(fadeCover);}},{passive:true});
+window.addEventListener('resize',fadeCover);fadeCover();
